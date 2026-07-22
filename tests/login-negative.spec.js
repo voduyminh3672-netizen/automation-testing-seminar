@@ -1,3 +1,4 @@
+
 const { test, expect } = require('@playwright/test');
 
 test('ATS-8-TC-002-Verify-Login-Failed', async ({ page }) => {
@@ -17,4 +18,11 @@ test('ATS-8-TC-002-Verify-Login-Failed', async ({ page }) => {
         page.locator('[data-test="error"]')
     ).toBeVisible();
 
+    // Screenshot luôn được tạo
+    await page.screenshot({
+        path: 'screenshots/login-failure.png',
+        fullPage: true
+    });
+
 });
+``
